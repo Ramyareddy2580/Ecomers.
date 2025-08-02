@@ -1,0 +1,53 @@
+<!-- ✅ FINAL REGISTER.HTML ✅ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Myntra Clone</title>
+  <link rel="stylesheet" href="loginstyle.css" />
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/65c5da9f878952603e370d03_Myntra-Logo_1.svg" alt="Myntra Logo" />
+  </header>
+
+  <div class="login-container">
+    <h2>Create a New Account</h2>
+    <input type="text" placeholder="Username" />
+    <input type="email" placeholder="Email" />
+    <input type="password" placeholder="Password" />
+    <input type="password" placeholder="Confirm Password" />
+
+    <button onclick="registerUser()">Register</button>
+
+    <p id="after-register-msg" style="display:none; color: green; font-weight: 600;">Registered <a href="login.html">Click here to Login</a>
+    </p>
+
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    function registerUser() {
+      const username = document.querySelectorAll('input')[0].value.trim();
+      const email = document.querySelectorAll('input')[1].value.trim();
+      const password = document.querySelectorAll('input')[2].value;
+      const confirmPassword = document.querySelectorAll('input')[3].value;
+
+      if (!username || !email || !password || !confirmPassword) {
+        alert('Please fill all fields.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+
+      const userData = { username, email, password };
+      localStorage.setItem('userData', JSON.stringify(userData));
+      document.getElementById('after-register-msg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

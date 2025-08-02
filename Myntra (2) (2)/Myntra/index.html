@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Myntra Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="left-nav">
+      <img src="Images/myntra.avif" class="logo-img" />
+      <nav class="nav-links">
+        <a href="#" onclick="filterCategory('all')">All</a>
+        <a href="#" onclick="filterCategory('men')">Men</a>
+        <a href="#" onclick="filterCategory('women')">Women</a>
+        <a href="#" onclick="filterCategory('kids')">Kids</a>
+        <a href="#" onclick="filterCategory('beauty')">Beauty</a>
+        <a href="#" onclick="filterCategory('home')">Home</a>
+      </nav>
+    </div>
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search for products..." oninput="filterProducts()" />
+    </div>
+    <div class="right-nav">
+      <div class="profile" onclick="toggleDropdown()">
+        <span>👤 Profile</span>
+        <div class="dropdown" id="profile-dropdown">
+          <button onclick="window.location.href='login.html'">Login</button>
+          <button onclick="window.location.href='register.html'">Register</button>
+        </div>
+      </div>
+      <div class="cart-icon" onclick="window.location.href='cart.html'">
+        🛒 Cart (<span id="cart-count">0</span>/5)
+      </div>
+    </div>
+  </header>
+
+  <div class="container" id="product-list">
+    <div class="product" data-category="Home">
+      <img src="Images/air_fryer.webp" />
+      <h3>Air Fryer</h3>
+      <p>Rs. 1499</p>
+      <button onclick="addToCart('Air Fryer', 1499, 'Images/air_fryer.webp')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="men">
+      <img src="Images/baggy_men.webp" />
+      <h3>Mens Baggy  </h3>
+      <p>Rs. 999</p>
+      <button onclick="addToCart('Mens Baggy ', 999, 'Images/baggy_men.webp')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="men">
+      <img src="Images/black_formal_shirt.jpg" />
+      <h3>Formal Shirt</h3>
+      <p>Rs. 799</p>
+      <button onclick="addToCart('Formal Shirt', 799, 'Images/black_formal_shirt.jpg')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="kid">
+      <img src="Images/co ors kids.webp" />
+      <h3>Co-Ord Set</h3>
+      <p>Rs. 1199</p>
+      <button onclick="addToCart('Co-Ord Set', 1199, 'Images/co ors kids.webp')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="women">
+      <img src="Images/cotton saree.webp" />
+      <h3>Cotton Saree</h3>
+      <p>Rs. 999</p>
+      <button onclick="addToCart('Cotton Saree', 999, 'Images/cotton saree.webp')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="women">
+      <img src="Images/cotton saree2.jpg" />
+      <h3>Cotton Saree</h3>
+      <p>Rs. 899</p>
+      <button onclick="addToCart('Cotton Saree', 899, 'Images/cotton saree2.jpg')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="men">
+      <img src="Images/cotton shirt.webp" />
+      <h3>Cotton Shirt</h3>
+      <p>Rs. 799</p>
+      <button onclick="addToCart('Cotton Shirt', 799, 'Images/cotton shirt.webp')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="men">
+      <img src="Images/denim_men.webp" />
+      <h3>Denim Jacket</h3>
+      <p>Rs. 1299</p>
+      <button onclick="addToCart('Denim Jacket', 1299, 'Images/denim_men.webp')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="women">
+      <img src="Images/Designer saree.png" />
+      <h3>Designer saree</h3>
+      <p>Rs. 2999</p>
+      <button onclick="addToCart('Designer saree', 2999, 'Images/Designer saree.png')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="beauty">
+      <img src="Images/face_cream.webp" />
+      <h3>Face Cream</h3>
+      <p>Rs. 259</p>
+      <button onclick="addToCart('Face Cream', 259, 'Images/face_cream.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="home">
+      <img src="Images/fan.webp" />
+      <h3>Fan</h3>
+      <p>Rs. 3599</p>
+      <button onclick="addToCart('Fan', 3599, 'Images/fan.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="home">
+      <img src="Images/induction.webp" />
+      <h3>Induction Stove</h3>
+      <p>Rs. 1999</p>
+      <button onclick="addToCart('Induction Stove', 1999, 'Images/induction.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="kids">
+      <img src="Images/kids_dresss.webp" />
+      <h3>Kids frock</h3>
+      <p>Rs. 1399</p>
+      <button onclick="addToCart('Kids Lehenga', 1399, 'Images/kids_dresss.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="women">
+      <img src="Images/kurtha_set_women.webp" />
+      <h3>kurta set</h3>
+      <p>Rs. 1799</p>
+      <button onclick="addToCart('kurta set', 1799, 'Images/kurtha_set_women.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="beauty">
+      <img src="Images/lipstick.webp" />
+      <h3>Lipstick </h3>
+      <p>Rs. 399</p>
+      <button onclick="addToCart('Llipstick ', 399, 'Images/lipstick.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="beauty">
+      <img src="Images/makeup_kit.webp" />
+      <h3>Makeup Kit</h3>
+      <p>Rs. 599</p>
+      <button onclick="addToCart('Makeup Kit', 599, 'Images/makeup_kit.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="beauty">
+      <img src="Images/moisturiser.webp" />
+      <h3>Moisturizer</h3>
+      <p>Rs. 359</p>
+      <button onclick="addToCart('Moisturizer', 359, 'Images/moisturiser.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="women">
+      <img src="Images/Neck Sequins Net Straight Kurta.webp" />
+      <h3>Office Wear Top</h3>
+      <p>Rs. 750</p>
+      <button onclick="addToCart('Office Wear Top', 750, 'Images/Neck Sequins Net Straight Kurta.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="women">
+      <img src="Images/saree.jpg" />
+      <h3>Saree</h3>
+      <p>Rs. 2359</p>
+      <button onclick="addToCart('Saree', 2359, 'Images/saree.jpg')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="kids">
+      <img src="Images/Shirt with Trousers_kids.webp" />
+      <h3>Co-Ord Set</h3>
+      <p>Rs. 659</p>
+      <button onclick="addToCart('Co-Ord Set', 659, 'Images/Shirt with Trousers_kids.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="men">
+      <img src="Images/suit.jpeg" />
+      <h3>Men's Suit</h3>
+      <p>Rs. 4599</p>
+      <button onclick="addToCart('Mens Suit', 4599, 'Images/suit.jpeg')">Add to Cart</button>
+    </div>
+    <div class="product" data-category="kids">
+      <img src="Images/kids_dress.webp" />
+      <h3>Kids Dress</h3>
+      <p>Rs. 2599</p>
+      <button onclick="addToCart('Kids Dress', 2599, 'Images/kids_dress.webp')">Add to Cart</button>
+    </div>
+     <div class="product" data-category="mens">
+      <img src="Images/wedding_mens.webp" />
+      <h3>Sherwani</h3>
+      <p>Rs. 12599</p>
+      <button onclick="addToCart('Sherwani', 12599, 'Images/wedding_mens.webp')">Add to Cart</button>
+    </div>
+     
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart | Myntra Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="left-nav">
+      <img src="Images/myntra.avif" class="logo-img" onclick="window.location.href='index.html'" />
+      <h2 style="margin-left: 20px;">Cart</h2>
+    </div>
+    <button onclick="window.location.href='index.html'" class="continue-shopping">Continue Shopping</button>
+  </header>
+
+  <div class="cart-container">
+    <div id="cart-items"></div>
+    <div id="cart-empty" class="cart-empty" style="display: none;">
+      <h3>Your cart is empty</h3>
+      <p>Add some products to get started!</p>
+      <button onclick="window.location.href='index.html'" class="continue-shopping">Shop Now</button>
+    </div>
+
+    <div class="cart-summary" id="cart-summary" style="display: none;">
+      <div class="summary-row total">
+        <span>Total Items:</span>
+        <span id="item-count">0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total Price:</span>
+        ₹<span id="total-price">0</span>
+      </div>
+      <button class="checkout-btn" onclick="proceedToCheckout()">Checkout</button>
+    </div>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>

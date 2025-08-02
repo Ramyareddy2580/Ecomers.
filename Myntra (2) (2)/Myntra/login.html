@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Myntra Clone</title>
+  <link rel="stylesheet" href="loginstyle.css" />
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/65c5da9f878952603e370d03_Myntra-Logo_1.svg" alt="Myntra Logo" />
+  </header>
+
+  <div class="login-container">
+    <h2>Login to Your Account</h2>
+    <input type="text" placeholder="Username or Email" />
+    <input type="password" placeholder="Password" />
+
+    <button onclick="loginUser()">Login</button>
+
+    <p id="login-error" style="color: red; display: none;">Invalid credentials. Try again.</p>
+    <p>Don't have an account? <a href="register.html">Register here</a></p>
+  </div>
+
+  <script>
+    function loginUser() {
+      const inputUsernameOrEmail = document.querySelectorAll('input')[0].value.trim();
+      const inputPassword = document.querySelectorAll('input')[1].value;
+
+      const savedUser = JSON.parse(localStorage.getItem('userData'));
+
+      if (!savedUser) {
+        alert('No user found. Please register first.');
+        return;
+      }
+
+      if (
+        (inputUsernameOrEmail === savedUser.username || inputUsernameOrEmail === savedUser.email) &&
+        inputPassword === savedUser.password
+      ) {
+        alert('Login successful!');
+        window.location.href = 'index.html';
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
